@@ -1,3 +1,5 @@
+import os
+
 import oracledb
 import pandas as pd
 import numpy as np
@@ -14,7 +16,7 @@ logging.basicConfig(
 log = logging.getLogger(__name__)
 
 DB_USER = "scm_user"
-DB_PASS = "scm1234"
+DB_PASS = os.environ["SCM_DB_PASSWORD"]
 DB_DSN  = "localhost:1521/FREEPDB1"
 
 FEATURE_COLS = ["delay_days", "quantity", "discount_rate", "profit_ratio"]
