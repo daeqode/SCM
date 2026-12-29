@@ -8,6 +8,8 @@
 - 테이블이 없으면 자동 생성, 중복 방지(MERGE) 처리
 """
 
+import os
+
 import oracledb
 import pandas as pd
 import logging
@@ -27,7 +29,7 @@ BASE_DIR    = Path.home() / "scm_portfolio"
 PROC_DIR    = BASE_DIR / "data" / "processed"
 
 DB_USER     = "scm_user"
-DB_PASSWORD = "scm1234"
+DB_PASSWORD = os.environ["SCM_DB_PASSWORD"]
 DB_HOST     = "localhost"
 DB_PORT     = 1521
 DB_SERVICE  = "FREEPDB1"
